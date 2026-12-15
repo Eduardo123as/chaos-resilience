@@ -1,0 +1,35 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: analisis
+spec:
+  schedule: "0 6 * * *"
+  concurrencyPolicy: Forbid
+  jobTemplate:
+    spec:
+      backoffLimit: 1
+      template:
+        spec:
+          restartPolicy: Never
+          initContainers:
+            - name: trivy
+              image: aquasec/trivy:0.69.3
+              # Cambia nginx:1.25 por la imagen que quieras analizar.
+              args: [image, --quiet, --scanners, vuln, --severity, "HIGH,CRITICAL", --format, json, --output, /datos/reporte.json, "nginx:1.25"]
+              volumeMounts:
+                - { name: datos, mountPath: /datos }
+          containers:
+            - name: rca
+              image: python:3.12-slim
+              command: [python, /script/rca.py, /datos/reporte.json, --top, "3"]
+              env:
+                - { name: OLLAMA_URL, value: "http://ollama:11434" }
+                - { name: MODEL, value: "qwen2.5:3b" }
+              volumeMounts:
+                - { name: datos, mountPath: /datos }
+                - { name: script, mountPath: /script }
+          volumes:
+            - name: datos
+              emptyDir: {}
+            - name: script
+              configMap: { name: rca-script }

@@ -1,0 +1,12 @@
+{
+  "Results": [
+    {
+      "Target": "demo:1.0 (datos ficticios)",
+      "Vulnerabilities": [
+        {"VulnerabilityID": "CVE-0000-0003", "PkgName": "webdemo", "InstalledVersion": "2.1", "Severity": "MEDIUM", "Title": "webdemo: fuga de información"},
+        {"VulnerabilityID": "CVE-0000-0001", "PkgName": "libdemo", "InstalledVersion": "1.0", "FixedVersion": "1.2", "Severity": "HIGH", "Title": "libdemo: desbordamiento de búfer"},
+        {"VulnerabilityID": "CVE-0000-0002", "PkgName": "libdemo", "InstalledVersion": "1.0", "FixedVersion": "1.2", "Severity": "CRITICAL", "Title": "libdemo: ejecución remota de código"}
+      ]
+    }
+  ]
+}
